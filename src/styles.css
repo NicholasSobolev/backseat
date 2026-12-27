@@ -1,0 +1,290 @@
+/* Colours come from src/ui/themes.ts */
+:root {
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  border: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  cursor: default;
+  white-space: nowrap;
+}
+
+button:hover,
+select:hover {
+  color: var(--text);
+  background: var(--line);
+}
+
+:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: -1px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Header. The left inset clears the macOS window buttons. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  flex: none;
+  padding: 0 8px 0 80px;
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.goal {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.elapsed {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+
+.theme {
+  position: relative;
+  margin-right: -6px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.theme:hover {
+  color: var(--text);
+  background: var(--line);
+}
+
+.theme:focus-within {
+  outline: 1px solid var(--focus);
+}
+
+.theme select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+
+/* Pinned catches */
+.pins {
+  flex: none;
+  max-height: 45%;
+  overflow-y: auto;
+  background: var(--raised);
+  border-bottom: 1px solid var(--line);
+}
+
+.pin {
+  padding: 9px 6px 6px 12px;
+}
+
+.pin + .pin {
+  border-top: 1px solid var(--line);
+}
+
+.pin p {
+  margin: 0 6px 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.pin footer {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.pin .author {
+  margin-right: 6px;
+}
+
+/* Feed */
+.feed {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.scroller {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hover) transparent;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+  padding: 6px 0;
+}
+
+.row {
+  padding: 2px 12px;
+  overflow-wrap: anywhere;
+}
+
+.row.caught {
+  background: var(--raised);
+}
+
+.row.system,
+.paused .rows {
+  color: var(--muted);
+}
+
+time {
+  margin-right: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.expert {
+  color: var(--expert);
+}
+
+.newbie {
+  color: var(--newbie);
+}
+
+.mod {
+  color: var(--mod);
+}
+
+.jump {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  background: var(--line);
+  color: var(--text);
+}
+
+.jump:hover {
+  background: var(--hover);
+}
+
+/* Input */
+.composer {
+  flex: none;
+  padding: 6px 8px;
+}
+
+.composer input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--raised);
+  outline: none;
+}
+
+.composer input:focus {
+  border-color: var(--hover);
+}
+
+.composer input::placeholder {
+  color: var(--muted);
+}
+
+/* Demo controls */
+.demo {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 0 6px 6px 12px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.picker {
+  position: relative;
+}
+
+.picker::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  border: solid var(--muted);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.demo select {
+  padding-right: 17px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.demo [aria-pressed="true"] {
+  color: var(--text);
+  background: var(--line);
+}
