@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run",
+    "test": "vitest run && cargo test --manifest-path src-tauri/Cargo.toml",
     "tauri": "tauri",
-    "app": "tauri dev"
+    "app": "(pkill -x backseat || true) && tauri build --debug --bundles app && tccutil reset ScreenCapture app.backseat.desktop && npm start",
+    "test:ui": "vitest run",
+    "start": "open src-tauri/target/debug/bundle/macos/Backseat.app"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
