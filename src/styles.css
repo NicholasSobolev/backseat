@@ -288,3 +288,202 @@ time {
   color: var(--text);
   background: var(--line);
 }
+
+/* Start screen */
+.start {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 14px 12px 8px;
+}
+
+.start input:not([type]) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--raised);
+  outline: none;
+}
+
+.start input:not([type]):focus {
+  border-color: var(--hover);
+}
+
+.start input::placeholder {
+  color: var(--muted);
+}
+
+.start fieldset {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 60px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.start legend {
+  float: left;
+  padding: 0 0 6px;
+}
+
+.apps {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 5px;
+  background: var(--raised);
+  scrollbar-width: thin;
+  scrollbar-color: var(--hover) transparent;
+}
+
+.apps > .why {
+  padding: 9px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+}
+
+.choice[aria-disabled="true"],
+.why {
+  color: var(--muted);
+}
+
+.choice input {
+  flex: none;
+  margin: 0;
+  accent-color: var(--focus);
+}
+
+.app-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.why {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.apps > .why,
+.why.wrap {
+  margin: 0;
+  white-space: normal;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notice p,
+.error {
+  flex: 1;
+  margin: 0;
+}
+
+.error {
+  flex: none;
+}
+
+.solid {
+  padding: 5px 12px;
+  background: var(--line);
+  color: var(--text);
+}
+
+.solid:hover {
+  background: var(--hover);
+}
+
+.primary,
+.primary:hover {
+  flex: none;
+  padding: 8px;
+  border-radius: 5px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.primary:disabled {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.start footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Session */
+.seeing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin: 0;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.seeing span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Filled only while chat can see. */
+.seeing::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+
+.seeing[data-on="true"] {
+  color: var(--text);
+}
+
+.seeing[data-on="true"]::before {
+  border-color: var(--newbie);
+  background: var(--newbie);
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 38%;
+  margin: 0;
+  background: var(--raised);
+  color: var(--muted);
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}

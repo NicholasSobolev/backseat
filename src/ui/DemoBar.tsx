@@ -6,13 +6,14 @@ interface Props {
   onScene: (id: string) => void;
   onFast: (fast: boolean) => void;
   onRestart: () => void;
+  onExit: () => void;
 }
 
-/** Step 1 only: controls for judging the feel. Goes away once chat is real. */
-export function DemoBar({ sceneId, fast, onScene, onFast, onRestart }: Props) {
+/** Controls for judging the feel. Goes away once chat is real. */
+export function DemoBar({ sceneId, fast, onScene, onFast, onRestart, onExit }: Props) {
   return (
     <div className="demo">
-      <span className="status">Demo, not watching</span>
+      <span className="status">Demo</span>
       <span className="spacer" />
       <span className="picker">
         <select value={sceneId} onChange={(e) => onScene(e.target.value)} aria-label="Demo scene">
@@ -27,6 +28,7 @@ export function DemoBar({ sceneId, fast, onScene, onFast, onRestart }: Props) {
         Skip quiet
       </button>
       <button onClick={onRestart}>Restart</button>
+      <button onClick={onExit}>Exit</button>
     </div>
   );
 }
