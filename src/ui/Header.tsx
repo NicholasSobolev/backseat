@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ThemePicker } from "./ThemePicker";
 
 interface Props {
   goal: string;
@@ -27,6 +28,7 @@ export function Header({ goal, startedAt, paused, onTogglePause }: Props) {
       <span className="elapsed" data-tauri-drag-region>
         {elapsed(startedAt)}
       </span>
+      <ThemePicker />
       <button className="icon" onClick={onTogglePause} aria-label={paused ? "Resume chat" : "Pause chat"} title={paused ? "Resume" : "Pause"}>
         <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden>
           {paused ? <path d="M4.5 2.8v10.4L13 8z" /> : <path d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z" />}

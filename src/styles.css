@@ -1,14 +1,5 @@
+/* Colours come from src/ui/themes.ts */
 :root {
-  color-scheme: dark;
-  --bg: #161618;
-  --raised: #1e1e21;
-  --line: #2a2a2e;
-  --text: #dedee3;
-  --muted: #8f8f99;
-  --expert: #e2a868;
-  --newbie: #76c7b4;
-  --mod: #aba0ee;
-  --focus: #6f9fe8;
   font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -95,6 +86,29 @@ select:hover {
   padding: 0;
 }
 
+.theme {
+  position: relative;
+  margin-right: -6px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.theme:hover {
+  color: var(--text);
+  background: var(--line);
+}
+
+.theme:focus-within {
+  outline: 1px solid var(--focus);
+}
+
+.theme select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+
 /* Pinned catches */
 .pins {
   flex: none;
@@ -138,7 +152,7 @@ select:hover {
   height: 100%;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #3d3d43 transparent;
+  scrollbar-color: var(--hover) transparent;
 }
 
 .rows {
@@ -208,7 +222,7 @@ time {
 }
 
 .jump:hover {
-  background: #38383e;
+  background: var(--hover);
 }
 
 /* Input */
@@ -227,7 +241,7 @@ time {
 }
 
 .composer input:focus {
-  border-color: #46464d;
+  border-color: var(--hover);
 }
 
 .composer input::placeholder {

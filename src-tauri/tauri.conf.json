@@ -26,7 +26,7 @@
         "titleBarStyle": "Overlay",
         "hiddenTitle": true,
         "theme": "Dark",
-        "backgroundColor": "#161618"
+        "backgroundColor": "#09090a"
       }
     ],
     "security": {
